@@ -12,10 +12,7 @@ class AuthRepoImpl implements AuthRepo {
     required String pass,
   }) async => authDatasrcImpl.login(email: email, pass: pass);
   @override
-  Future<AuthResults> logoutUser() {
-    // TODO: implement logoutUser
-    throw UnimplementedError();
-  }
+  Future<AuthResults> logoutUser() async => authDatasrcImpl.logout();
 
   @override
   Future<AuthResults> signUpUser({

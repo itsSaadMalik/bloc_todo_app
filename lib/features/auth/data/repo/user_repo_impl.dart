@@ -13,20 +13,12 @@ class UserRepoImpl implements UserRepo {
   });
 
   @override
-  Future<UserModel?> cacheUserLocally({required UserModel user}) {
-    // TODO: implement cacheUserLocally
-    throw UnimplementedError();
-  }
+  Future<bool> cacheUserLocally({required UserModel user}) async =>
+      localDataSrcImpl.saveUser(user: user);
 
   @override
   Future<UserModel?> createUser({required String uid}) {
     // TODO: implement createUser
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<UserModel?> deleteUserData({required String uid}) {
-    // TODO: implement deleteUserData
     throw UnimplementedError();
   }
 
@@ -37,7 +29,13 @@ class UserRepoImpl implements UserRepo {
   }
 
   @override
-  Future<UserModel?> udpateUserData({required String uid}) {
+  Future<bool> deleteUserData({required String uid}) {
+    // TODO: implement deleteUserData
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> udpateUserData({required String uid}) {
     // TODO: implement udpateUserData
     throw UnimplementedError();
   }

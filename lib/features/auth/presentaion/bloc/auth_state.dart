@@ -4,6 +4,8 @@ class AuthStateInitial extends AuthState {}
 
 class AuthStateLoading extends AuthState {}
 
+class AuthStateLoggedOut extends AuthState {}
+
 class AuthStateSuccess extends AuthState {
   final String uid;
   final String email;

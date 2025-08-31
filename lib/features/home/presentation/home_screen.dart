@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_bloc.dart';
+import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_event.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_state.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -17,7 +18,23 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (context, state) {
         return Scaffold(
           appBar: AppBar(title: Text('Home Screen')),
-          body: Center(child: Column(children: [])),
+          body: state is AuthStateSuccess
+              ? SafeArea(
+                  child: Center(
+                    child: Column(
+                      children: [
+                        Text(state.uid),
+                        ElevatedButton(
+                          onPressed: () {
+                            context.read<AuthBloc>().add(AuthLogoutRequested());
+                          },
+                          child: Text('logout'),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : Center(),
         );
       },
       listener: (BuildContext context, AuthState state) {},

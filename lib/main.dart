@@ -4,6 +4,7 @@ import 'package:get_it/get_it.dart';
 import 'package:todo_app_bloc/core/themes/app_theme.dart';
 import 'package:todo_app_bloc/features/auth/DI/injection_init.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_bloc.dart';
+import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_event.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_state.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/screens/login_screen.dart';
 import 'package:todo_app_bloc/features/home/presentation/home_screen.dart';
@@ -31,7 +32,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (BuildContext context) => sl<AuthBloc>()),
+        BlocProvider(
+          create: (BuildContext context) =>
+              sl<AuthBloc>()..add(AuthLoginStatusRequested()),
+        ),
       ],
       child: MaterialApp(
         theme: AppThemes.appLightTheme,
@@ -48,7 +52,18 @@ class MyHomePage extends StatelessWidget {
     return BlocConsumer<AuthBloc, AuthState>(
       builder: (BuildContext context, state) {
         if (state is AuthStateInitial) {
-          return Scaffold(body: LoginScreen());
+          return Scaffold(
+            body: Center(
+              child: Column(
+                spacing: 20,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text('welcome back looser...'),
+                  CircularProgressIndicator(),
+                ],
+              ),
+            ),
+          );
         } else if (state is AuthStateLoading) {
           return const Scaffold(
             body: Center(
@@ -65,11 +80,17 @@ class MyHomePage extends StatelessWidget {
         return LoginScreen();
       },
       listener: (BuildContext context, state) {
-        // if (state is AuthStateInitial) {
-        //   context.read<AuthBloc>().add(
-        //     AuthLoginRequested(email: email, pass: pass),
-        //   );
-        // }
+        if (state is AuthStateSuccess) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => HomeScreen()),
+          );
+        } else {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => LoginScreen()),
+          );
+        }
       },
     );
   }
