@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:todo_app_bloc/core/extensions/log_extension.dart';
 import 'package:todo_app_bloc/core/themes/app_theme.dart';
 import 'package:todo_app_bloc/features/auth/DI/injection_init.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_bloc.dart';
@@ -80,15 +81,16 @@ class MyHomePage extends StatelessWidget {
         return LoginScreen();
       },
       listener: (BuildContext context, state) {
-        if (state is AuthStateSuccess) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => HomeScreen()),
-          );
-        } else {
-          Navigator.push(
+        if (state is AuthStateLoggedOut) {
+          Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => LoginScreen()),
+          );
+        } else if (state is AuthStateSuccess) {
+          'state changed to authsuccess'.log();
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => HomeScreen()),
           );
         }
       },

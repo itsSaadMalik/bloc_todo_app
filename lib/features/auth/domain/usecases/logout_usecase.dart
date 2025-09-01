@@ -19,7 +19,7 @@ class LogoutUsecase {
   Future<AuthResults> logout() async {
     try {
       // final authResults = await authRepoImpl.logoutUser();
-      // final clearCachelogoutResult = await localDataSrcImpl.clearUserCache();
+      final clearCachelogoutResult = await localDataSrcImpl.clearUserCache();
 
       return AuthResults(authStatus: AuthStatus.success);
     } catch (e) {

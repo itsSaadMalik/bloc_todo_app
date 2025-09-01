@@ -35,8 +35,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             email: email,
             pass: pass,
           );
+          authResults.authStatus.log();
           if (authResults.authStatus == AuthStatus.success) {
             await Future.delayed(Duration(seconds: 2));
+            'here reached'.log();
             return emit(
               AuthStateSuccess(
                 uid: '${authResults.message} $email',
@@ -54,7 +56,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
           return emit(AuthStateFailure(errorMessage: 'please enter email'));
         }
       } catch (e) {
-        return emit(AuthStateLoggedOut());
+        return;
       }
     });
 
@@ -72,7 +74,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         // localDataSrcImpl.getCachedUserDetails();
         return emit(AuthStateSuccess(uid: 'saad here', email: 'email'));
       } else {
-        return emit(AuthStateFailure(errorMessage: 'pleaase login'));
+        return emit(AuthStateLoggedOut());
       }
     });
   }

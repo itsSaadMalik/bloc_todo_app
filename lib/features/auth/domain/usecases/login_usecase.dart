@@ -19,6 +19,7 @@ class LoginUsecase {
         email: email,
         pass: pass,
       );
+
       // userRepoImpl.fetchUserData(uid: authResults.message)
       // userRepoImpl.cacheUserLocally();
       return authResults;
