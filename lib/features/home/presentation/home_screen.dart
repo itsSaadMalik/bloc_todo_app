@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_bloc.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_event.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_state.dart';
+import 'package:todo_app_bloc/features/auth/presentaion/screens/login_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -37,7 +38,14 @@ class _HomeScreenState extends State<HomeScreen> {
               : Center(),
         );
       },
-      listener: (BuildContext context, AuthState state) {},
+      listener: (BuildContext context, AuthState state) {
+        if (state is AuthStateLoggedOut) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => LoginScreen()),
+          );
+        }
+      },
     );
   }
 }

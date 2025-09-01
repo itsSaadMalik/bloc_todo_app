@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:todo_app_bloc/core/extensions/log_extension.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_bloc.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_event.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_state.dart';
+import 'package:todo_app_bloc/features/home/presentation/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -73,6 +75,12 @@ class _LoginScreenState extends State<LoginScreen> {
           ).showSnackBar(SnackBar(content: Text(state.errorMessage)));
           print(state.errorMessage);
           // return Scaffold(body: Center(child: CircularProgressIndicator()));
+        } else if (state is AuthStateSuccess) {
+          'state changed to authsuccess'.log();
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => HomeScreen()),
+          );
         }
       },
     );
