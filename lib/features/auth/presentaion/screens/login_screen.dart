@@ -36,6 +36,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 Container(
                   width: 300,
                   child: TextFormField(
+                    textInputAction: TextInputAction.next,
                     controller: email,
                     decoration: InputDecoration(
                       border: OutlineInputBorder(),
@@ -47,6 +48,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 Container(
                   width: 300,
                   child: TextFormField(
+                    textInputAction: TextInputAction.next,
                     controller: pass,
                     decoration: InputDecoration(
                       border: OutlineInputBorder(),

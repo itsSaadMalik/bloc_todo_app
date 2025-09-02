@@ -13,8 +13,12 @@ class AuthDatasrcImpl implements AuthDatasrc {
   Future<AuthResults> login({
     required String email,
     required String pass,
-  }) async =>
-      AuthResults(authStatus: AuthStatus.success, message: 'login sucessfull');
+  }) async {
+    return AuthResults(
+      authStatus: AuthStatus.success,
+      message: 'login sucessfull',
+    );
+  }
 
   @override
   Future<AuthResults> logout() {

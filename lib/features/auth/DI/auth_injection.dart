@@ -21,7 +21,11 @@ Future<void> initAuthInjections() async {
 
   // usecases
   sl.registerLazySingleton(
-    () => LoginUsecase(authRepoImpl: sl(), userRepoImpl: sl()),
+    () => LoginUsecase(
+      authRepoImpl: sl(),
+      userRepoImpl: sl(),
+      localDataSrcImpl: sl(),
+    ),
   );
   sl.registerLazySingleton(
     () => LogoutUsecase(

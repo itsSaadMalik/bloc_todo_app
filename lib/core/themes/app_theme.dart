@@ -5,9 +5,9 @@ class AppThemes {
     scaffoldBackgroundColor: Colors.white,
     appBarTheme: AppBarTheme(
       backgroundColor: const Color.fromARGB(255, 180, 180, 180),
-      shape: BeveledRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.only(
-          bottomRight: Radius.circular(15),
+          bottomRight: Radius.circular(35),
         ),
       ),
     ),

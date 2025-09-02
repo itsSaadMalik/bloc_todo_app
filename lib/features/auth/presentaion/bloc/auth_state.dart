@@ -9,8 +9,9 @@ class AuthStateLoggedOut extends AuthState {}
 class AuthStateSuccess extends AuthState {
   final String uid;
   final String email;
+  final String? message;
 
-  AuthStateSuccess({required this.uid, required this.email});
+  AuthStateSuccess({required this.uid, required this.email, this.message});
 }
 
 class AuthStateFailure extends AuthState {

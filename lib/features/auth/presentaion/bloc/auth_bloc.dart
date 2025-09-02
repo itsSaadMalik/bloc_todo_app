@@ -43,6 +43,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
               AuthStateSuccess(
                 uid: '${authResults.message} $email',
                 email: email,
+                message: 'Successfully LoggedIn',
               ),
             );
           } else {

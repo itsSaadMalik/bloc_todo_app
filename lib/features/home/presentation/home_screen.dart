@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:todo_app_bloc/core/extensions/log_extension.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_bloc.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_event.dart';
 import 'package:todo_app_bloc/features/auth/presentaion/bloc/auth_state.dart';
@@ -23,6 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ? SafeArea(
                   child: Center(
                     child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(state.uid),
                         ElevatedButton(
@@ -43,6 +45,12 @@ class _HomeScreenState extends State<HomeScreen> {
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => LoginScreen()),
+          );
+        }
+        if (state is AuthStateSuccess) {
+          'login success'.log();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('login Successfull${state.message}')),
           );
         }
       },
