@@ -72,7 +72,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       final isloggedIn = await localDataSrcImpl.getLogin();
       isloggedIn.log(start: 'login status : ');
       if (isloggedIn) {
-        // localDataSrcImpl.getCachedUserDetails();
+        //  localDataSrcImpl.getCachedUserDetails();
         return emit(AuthStateSuccess(uid: 'saad here', email: 'email'));
       } else {
         return emit(AuthStateLoggedOut());

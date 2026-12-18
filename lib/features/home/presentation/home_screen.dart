@@ -48,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
           );
         }
         if (state is AuthStateSuccess) {
-          'login success'.log();
+          'login success to home screen'.log();
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text('login Successfull${state.message}')),
           );
